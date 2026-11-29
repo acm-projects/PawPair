@@ -299,15 +299,9 @@ export default function Scrollview() {
             onChangeText={setSearch}
             placeholder="Search animals"
             placeholderTextColor="#786862"
+            
           />
         </View>
-           <TouchableOpacity
-            style={styles.filterButton}
-            onPress={() => router.navigate("/settings")}
-            accessibilityLabel="Open settings"
-          >
-            <Ionicons name="ellipsis-horizontal" size={22} color="#1a1a1a" />
-          </TouchableOpacity>
       </View>
 
       {/* Species filter chips */}
@@ -390,29 +384,52 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     gap: 12,
     marginBottom: 16,
+    
   },
   searchBar: {
     flex: 1, // take all leftover width
     flexDirection: "row",
     alignItems: "center",
-    height: 60,
+    height: 40,
     borderRadius: 25,
     backgroundColor: "#fff",
     paddingHorizontal: 16,
     gap: 8,
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 4,
   },
-  searchInput: { flex: 1, fontSize: 16, color: "#1a1a1a" },
+  searchInput: { flex: 1, fontSize: 16, color: "#1a1a1a" , outlineWidth: 0},
   filterButton: {
     width: 46,
     height: 60,
     borderRadius: 25,
-    backgroundColor: "#dbe5ed",
+    backgroundColor: "#C3CBEF",
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 4,
   },
   chipRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, paddingHorizontal: 24, marginBottom: 12 },
-  chip: { paddingVertical: 6, paddingHorizontal: 14, borderRadius: 16, backgroundColor: "#fff" },
-  chipActive: { backgroundColor: "#dbe5ed" },
+  chip: { paddingVertical: 6, paddingHorizontal: 14, borderRadius: 16, backgroundColor: "#fff",
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 4,
+   },
+  chipActive: { backgroundColor: "#C3CBEF",
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 4,
+   },
   chipText: { fontSize: 13, fontWeight: "600", color: "#1a1a1a" },
 
   center: { flex: 1, alignItems: "center", justifyContent: "center", gap: 10 },
@@ -422,9 +439,14 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: 24, paddingBottom: 40, gap: 16 },
 
   card: {
-    backgroundColor: "#fff",
+    backgroundColor: "#C3CBEF",
     borderRadius: 24,
     overflow: "hidden", // clips the photo to the rounded corners
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 4,
   },
   photo: { width: "100%", aspectRatio: 4 / 3 },
   tagsOverlay: {
@@ -435,16 +457,22 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 6,
+    
   },
   tag: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-    backgroundColor: "#dbe5ed",
+    backgroundColor: "#dde0ed",
     borderRadius: 14,
     paddingVertical: 4,
     paddingLeft: 6,
     paddingRight: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 4, 
   },
   tagText: { fontSize: 11, fontWeight: "600", color: "#1a1a1a" },
 
@@ -463,7 +491,13 @@ const styles = StyleSheet.create({
   attrLabel: { fontSize: 14, fontWeight: "600", color: "#1a1a1a" },
   attrValue: { fontSize: 14, fontWeight: "500", color: "#1a1a1a" },
 
-  note: { backgroundColor: "#efe7de", borderRadius: 16, padding: 14 },
+  note: { backgroundColor: "#FFF", borderRadius: 16, padding: 14 ,
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 4,
+  },
   noteText: { fontSize: 14, lineHeight: 20, color: "#1a1a1a" },
   bold: { fontWeight: "600", color: "#1a1a1a" },
 
@@ -476,6 +510,6 @@ const styles = StyleSheet.create({
   fill: { height: 12, backgroundColor: "#5f9a68" },
   matchRow: { flexDirection: "row", justifyContent: "space-between" },
   matchText: { fontSize: 14 },
-  matchValue: { color: "#4f9a5e", fontWeight: "500" },
+  matchValue: { color: "#0f110f", fontWeight: "500" },
   navWrapper: { position: "absolute", bottom: 0, left: 0, right: 0 },
 });

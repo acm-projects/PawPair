@@ -30,8 +30,8 @@ const COLORS = {
   peach: "#E98F78",
   peachLight: "#F5C0B3",
   cream: "#F7F1EF",
-  search: "#DDE4EE",
-  row: "#EAEAEC",
+  search: "#FFF",
+  row: "#C3CBEF",
   text: "#1A1A1A",
   muted: "#8A8F99",
 };
@@ -45,7 +45,7 @@ const MENU: {
   action?: "logout";
 }[] = [
   { label: "Your Account", Icon: User },
-  { label: "Your Activity", Icon: Activity },
+  
   { label: "Notifications", Icon: Bell },
   { label: "Account Privacy", Icon: Shield },
   { label: "Matches", Icon: Heart, href: "/matches" },
@@ -79,7 +79,7 @@ export default function Settings() {
       router.replace("/");
       return;
     }
-    // "as never" just calms TypeScript's strict route checking.
+    
     if (item.href) router.navigate(item.href as never);
   };
 
@@ -116,7 +116,7 @@ export default function Settings() {
 
         {/* Search */}
         <View style={styles.searchBar}>
-          <Search size={22} color={COLORS.text} strokeWidth={1.75} />
+          <Search size={22} color={COLORS.muted} strokeWidth={1.75} />
           <TextInput
             style={styles.searchInput}
             placeholder="Search"
@@ -194,13 +194,13 @@ const styles = StyleSheet.create({
     marginTop: 18,
     marginBottom: 18,
   },
-  title: { fontSize: 26, fontWeight: "800", color: COLORS.text },
+  title: { fontSize: 26, fontWeight: "600", color: COLORS.text },
 
   searchBar: {
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    height: 54,
+    height: 40,
     borderRadius: 27,
     backgroundColor: COLORS.search,
     paddingHorizontal: 20,
@@ -211,14 +211,14 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
     elevation: 4,
   },
-  searchInput: { flex: 1, fontSize: 20, fontWeight: "700", color: COLORS.text },
+  searchInput: { flex: 1, fontSize: 18, fontWeight: "400", color: COLORS.text },
 
   list: { gap: 14, paddingHorizontal: 4 },
   row: {
     flexDirection: "row",
     alignItems: "center",
     gap: 16,
-    height: 56,
+    height: 45,
     borderRadius: 18,
     backgroundColor: COLORS.row,
     paddingHorizontal: 24,
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     elevation: 3,
   },
-  rowText: { fontSize: 21, fontWeight: "700", color: COLORS.text },
+  rowText: { fontSize: 18, fontWeight: "400", color: COLORS.text },
   empty: { textAlign: "center", color: COLORS.text, marginTop: 8 },
 
   navOverlap: { marginTop: -NAV_RADIUS },
