@@ -55,15 +55,18 @@ const VELOCITY_THRESHOLD = 0.35;
 const MIN_MATCH = 85;
 
 const CREAM = "#F5EFEB";
+const POPUP_CREAM = "#FBF6F1";
 const PINK = "#F5C0B3";
 const CORAL = "#E98F78";
+const PASS_RED = "#C93B3B";
+const MATCH_GREEN = "#258947";
 
 const HEADER_PAWS = [
   { top: 16, left: 26, size: 32, rotate: "-18deg" },
   { top: -4, left: 108, size: 30, rotate: "16deg" },
   { top: 4, left: "48%", size: 28, rotate: "-10deg" },
   { top: -2, right: 24, size: 34, rotate: "20deg" },
-  { bottom: 0, right: 175, size: 32, rotate: "18deg" },
+  { bottom: 0, right: 75, size: 32, rotate: "18deg" },
 ] as const;
 
 const cap = (s?: string) => (s ? s[0].toUpperCase() + s.slice(1) : "");
@@ -148,6 +151,7 @@ export default function SwipingScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(true);
 
   const position = useMemo(() => new Animated.ValueXY({ x: 0, y: 0 }), []);
   const sway = useRef(new Animated.Value(0)).current;
@@ -245,6 +249,7 @@ export default function SwipingScreen() {
     const pet = currentPetRef.current;
     if (busy.current || !pet) return;
     busy.current = true;
+    setGuideOpen(false);
     setDetailsOpen(false);
 
     const uid = getAuth(app).currentUser?.uid;
@@ -484,6 +489,28 @@ export default function SwipingScreen() {
               </LinearGradient>
             </View>
           </Animated.View>
+
+          {/* Rounded Swipe Guide Card Popup */}
+          {guideOpen && (
+            <View style={s.guideBackdrop} pointerEvents="box-none">
+              <View style={s.guideCard}>
+                <Pressable
+                  onPress={() => setGuideOpen(false)}
+                  style={s.guideCloseBtn}
+                  accessibilityLabel="Close swipe guide"
+                >
+                  <X size={20} color="#222" strokeWidth={2.3} />
+                </Pressable>
+
+                <Text style={s.guideTitle}>how to swipe</Text>
+
+                <View style={s.guideLines}>
+                  <Text style={s.guidePassText}>swipe left to pass</Text>
+                  <Text style={s.guideMatchText}>swipe right to match</Text>
+                </View>
+              </View>
+            </View>
+          )}
         </View>
 
         <View style={s.navWrapper}>
@@ -637,6 +664,65 @@ const s = StyleSheet.create({
     justifyContent: "center",
     overflow: "hidden",
     zIndex: 1,
+  },
+  guideBackdrop: {
+    ...StyleSheet.absoluteFill,
+    zIndex: 12,
+    alignItems: "center",
+    justifyContent: "flex-start",
+    paddingTop: 75,
+    paddingHorizontal: 28,
+    backgroundColor: "rgba(245, 239, 235, 0.35)",
+  },
+  guideCard: {
+    width: "100%",
+    maxWidth: 310,
+    borderRadius: 34,
+    backgroundColor: POPUP_CREAM,
+    borderWidth: 2,
+    borderColor: PINK,
+    paddingTop: 18,
+    paddingBottom: 30,
+    paddingHorizontal: 22,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.16,
+    shadowRadius: 16,
+    elevation: 8,
+  },
+  guideCloseBtn: {
+    alignSelf: "flex-start",
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: "#EFE5DC",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  guideTitle: {
+    fontFamily: "HeadingFont",
+    fontSize: 28,
+    color: "#1A1A1A",
+    textAlign: "center",
+    marginTop: 4,
+    marginBottom: 16,
+    letterSpacing: 0.8,
+  },
+  guideLines: {
+    alignItems: "center",
+    gap: 14,
+  },
+  guidePassText: {
+    fontSize: 20,
+    fontWeight: "700",
+    color: PASS_RED,
+    textAlign: "center",
+  },
+  guideMatchText: {
+    fontSize: 20,
+    fontWeight: "700",
+    color: MATCH_GREEN,
+    textAlign: "center",
   },
   card: {
     flex: 1,
